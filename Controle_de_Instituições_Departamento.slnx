@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Aplicação_SOLID.Tests/Aplicação_SOLID.Tests.csproj" />
   <Project Path="Aplicação_SOLID/Aplicação_SOLID.csproj" />
 </Solution>
