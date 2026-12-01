@@ -1,0 +1,73 @@
+﻿@model Aplicação_SOLID.ViewModels.DepartamentoIndexViewModel
+
+@{
+    ViewData["Title"] = "Departamentos";
+}
+
+<h1>Departamentos</h1>
+
+<form asp-controller="Departamento" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="NovoDepartamento.Nome" class="form-label">
+            Nome
+        </label>
+
+        <input asp-for="NovoDepartamento.Nome" class="form-control" />
+
+        <span asp-validation-for="NovoDepartamento.Nome"
+              class="text-danger">
+        </span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Cadastrar departamento
+    </button>
+</form>
+
+<hr />
+
+@if (Model.Departamentos.Count == 0)
+{
+    <p>Nenhum departamento cadastrado.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var departamento in Model.Departamentos)
+            {
+                <tr>
+                    <td>@departamento.Nome</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@departamento.DepartamentoID">
+                            Detalhes
+                        </a>
+                        |
+                        <a asp-action="Edit"
+                           asp-route-id="@departamento.DepartamentoID">
+                            Editar
+                        </a>
+                        |
+                        <a asp-action="Delete"
+                           asp-route-id="@departamento.DepartamentoID">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-controller="Instituicao" asp-action="Index" class="btn btn-secondary">
+    Voltar para Instituições
+</a>

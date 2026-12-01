@@ -1,0 +1,113 @@
+﻿@model Aplicação_SOLID.ViewModels.InstituicaoIndexViewModel
+
+@{
+    ViewData["Title"] = "Instituições";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h2 class="fw-bold">Instituições</h2>
+                    <p>Cadastre e consulte instituições.</p>
+
+                    <form asp-controller="Instituicao"
+                          asp-action="Create"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NovaInstituicao.Nome"
+                                   class="form-label">
+                                Nome
+                            </label>
+
+                            <input asp-for="NovaInstituicao.Nome"
+                                   class="form-control" />
+
+                            <span asp-validation-for="NovaInstituicao.Nome"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NovaInstituicao.Endereco"
+                                   class="form-label">
+                                Endereço
+                            </label>
+
+                            <input asp-for="NovaInstituicao.Endereco"
+                                   class="form-control" />
+
+                            <span asp-validation-for="NovaInstituicao.Endereco"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Cadastrar instituição
+                        </button>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <h3 class="h5">Instituições cadastradas</h3>
+
+                    @if (Model.Instituicoes.Count == 0)
+                    {
+                        <p>Nenhuma instituição cadastrada.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Endereço</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var instituicao in Model.Instituicoes)
+                                    {
+                                        <tr>
+                                            <td>@instituicao.Nome</td>
+                                            <td>@instituicao.Endereco</td>
+                                            <td>
+                                                <a asp-action="Details"
+                                                   asp-route-id="@instituicao.InstituicaoID">
+                                                    Detalhes
+                                                </a>
+                                                |
+                                                <a asp-action="Edit"
+                                                   asp-route-id="@instituicao.InstituicaoID">
+                                                    Editar
+                                                </a>
+                                                |
+                                                <a asp-action="Delete"
+                                                   asp-route-id="@instituicao.InstituicaoID">
+                                                    Excluir
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+
+                    <a asp-controller="Departamento"
+                       asp-action="Index"
+                       class="btn btn-secondary mt-3">
+                        Ir para Departamentos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

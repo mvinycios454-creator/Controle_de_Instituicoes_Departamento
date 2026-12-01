@@ -1,0 +1,26 @@
+﻿@model Aplicação_SOLID.ViewModels.InstituicaoItemViewModel
+
+@{
+    ViewData["Title"] = "Detalhes da instituição";
+}
+
+<h1>Detalhes da instituição</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">ID</dt>
+    <dd class="col-sm-10">@Model.InstituicaoID</dd>
+
+    <dt class="col-sm-2">Nome</dt>
+    <dd class="col-sm-10">@Model.Nome</dd>
+
+    <dt class="col-sm-2">Endereço</dt>
+    <dd class="col-sm-10">@Model.Endereco</dd>
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.InstituicaoID"
+   class="btn btn-primary">
+    Editar
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>

@@ -1,0 +1,17 @@
+﻿@model Aplicação_SOLID.ViewModels.DepartamentoItemViewModel
+
+@{
+    ViewData["Title"] = "Excluir departamento";
+}
+
+<h1>Excluir departamento</h1>
+<p>Confirma a exclusão deste departamento?</p>
+
+<p><strong>Nome:</strong> @Model.Nome</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="DepartamentoID" />
+
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
